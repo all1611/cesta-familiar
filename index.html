@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo-app.png" />
+    <link rel="apple-touch-icon" href="./logo-app.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cesta Familiar" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Lista de la compra compartida para toda la familia, sincronizada en tiempo real."
+    />
+    <title>Cesta Familiar</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem('family_shop_theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark)
+          document.documentElement.classList.toggle('dark', isDark)
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch (error) {
+          document.documentElement.classList.remove('dark')
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-vW2x_zpW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfvaHQxv.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
